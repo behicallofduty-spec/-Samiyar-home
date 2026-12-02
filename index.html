@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مدیریت ساختمان سامیار</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 95px;
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .creator-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 10px;
+            border-radius: 10px;
+            direction: ltr;
+        }
+
+        .date-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 4px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 16px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .summary-box {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .summary-box.full {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .summary-title {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 6px;
+        }
+
+        .summary-box.full .summary-title {
+            color: #94a3b8;
+        }
+
+        .summary-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 8px;
+        }
+
+        .row-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        input.amount-input {
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .date-picker-btn {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px dashed var(--primary);
+            border-radius: 12px;
+            background: #eff6ff;
+            color: var(--primary-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: #eef2ff;
+            color: var(--primary-dark);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:active, .btn-outline:active, .date-picker-btn:active {
+            transform: scale(0.98);
+        }
+
+        .unit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .unit-item:last-child {
+            border-bottom: none;
+        }
+
+        .unit-meta {
+            font-size: 0.76rem;
+            color: var(--text-light);
+            margin-top: 3px;
+            line-height: 1.6;
+        }
+
+        .debt-amount {
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-paid {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-partial {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-unpaid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .delete-btn {
+            color: var(--danger);
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .backup-note {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .sync-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+        }
+
+        footer.credit-footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-light);
+            padding: 10px 16px 20px;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .date-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 300;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .date-modal-backdrop.open {
+            display: flex;
+        }
+
+        .date-modal {
+            width: 100%;
+            max-width: 360px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.2s ease;
+        }
+
+        .date-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .date-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .close-modal-btn {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .date-controls {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .day-btn {
+            padding: 8px 0;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .day-btn.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <span>🏢 ساختمان سامیار</span>
+        <span style="font-size: 0.8rem; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 12px;">پنل مدیریت</span>
+    </h1>
+    <p>سامانه هوشمند مدیریت شارژ و هزینه‌ها (به ریال)</p>
+    <div class="header-meta">
+        <button type="button" class="date-badge" id="today-jalali">📅 تاریخ امروز: ---</button>
+        <span class="creator-badge">Design &amp; Code by Behnam Rajabpour</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <div id="dashboard" class="tab-content active">
+        <div class="summary-grid">
+            <div class="summary-box full">
+                <div class="summary-title">موجودی فعلی صندوق ساختمان</div>
+                <div class="summary-value" id="balance-amount">۰ ریال</div>
+            </div>
+            <div class="summary-box">
+                <div class="summary-title">کل شارژ دریافتی</div>
+                <div class="summary-value" style="color: var(--success);" id="total-income">۰ ریال</div>
+            </div>
+            <div class="summary-box">
+                <div class="summary-title">کل هزینه‌ها</div>
+                <div class="summary-value" style="color: var(--danger);" id="total-expense">۰ ریال</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🚨 واحدهای بدهکار (پرداخت‌نشده یا ناقص)</h3>
+            <div id="dashboard-debtors-list"></div>
+        </div>
+
+        <div class="card">
+            <h3>📊 وضعیت پرداختی واحدها</h3>
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                <span>تعداد کل واحدها: <strong id="total-units">۰</strong></span>
+                <span style="color: var(--success);">تسویه شده: <strong id="paid-units">۰</strong></span>
+                <span style="color: var(--danger);">بدهکار: <strong id="unpaid-units">۰</strong></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📢 آخرین اطلاعیه ساختمان</h3>
+            <p id="latest-notice" style="font-size: 0.9rem; color: var(--text-light); line-height: 1.6;">
+                اطلاعیه‌ای ثبت نشده است.
+            </p>
+        </div>
+    </div>
+
+    <div id="units" class="tab-content">
+        <div class="card">
+            <h3>💰 ثبت دریافت از واحد</h3>
+            <div class="form-group">
+                <select id="receive-unit-select"></select>
+            </div>
+            <div class="form-group row-2">
+                <input type="text" inputmode="numeric" dir="ltr" class="amount-input" id="receive-amount" placeholder="مبلغ دریافتی (ریال)">
+                <button type="button" class="btn btn-success" id="add-receive-btn">ثبت دریافت</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>➕ افزودن واحد جدید</h3>
+            <div class="form-group">
+                <input type="text" id="unit-name" placeholder="نام ساکن / شماره واحد (مثلا: واحد ۱ - رضایی)">
+            </div>
+            <div class="form-group">
+                <input type="text" inputmode="numeric" dir="ltr" class="amount-input" id="unit-charge" placeholder="مبلغ شارژ ماهانه (ریال)">
+            </div>
+            <button type="button" class="btn" id="add-unit-btn">ثبت واحد</button>
+        </div>
+
+        <div class="card">
+            <h3>📋 لیست واحدها و وضعیت دریافت</h3>
+            <div id="units-list"></div>
+        </div>
+    </div>
+
+    <div id="expenses" class="tab-content">
+        <div class="card">
+            <h3>💸 ثبت هزینه جدید</h3>
+            <div class="form-group">
+                <input type="text" id="expense-title" placeholder="بابت (مثلا: نظافت راه پله، سرویس آسانسور)">
+            </div>
+            <div class="form-group">
+                <input type="text" inputmode="numeric" dir="ltr" class="amount-input" id="expense-amount" placeholder="مبلغ هزینه (ریال)">
+            </div>
+            <div class="form-group">
+                <button type="button" class="date-picker-btn" id="open-expense-date-btn">
+                    <span>📅 تاریخ هزینه: <strong id="selected-expense-date-label">---</strong></span>
+                    <span>تغییر تاریخ ▾</span>
+                </button>
+            </div>
+            <button type="button" class="btn" id="add-expense-btn">ثبت هزینه</button>
+        </div>
+
+        <div class="card">
+            <h3>🧾 تاریخچه هزینه‌های ساختمان</h3>
+            <div id="expenses-list"></div>
+        </div>
+    </div>
+
+    <div id="notices" class="tab-content">
+        <div class="card">
+            <h3>📝 انتشار اطلاعیه جدید (با صدای هشدار)</h3>
+            <div class="form-group">
+                <textarea id="notice-text" rows="3" placeholder="متن اطلاعیه برای ساکنین ساختمان سامیار..."></textarea>
+            </div>
+            <div class="form-group row-equal">
+                <button type="button" class="btn" id="add-notice-btn">انتشار اطلاعیه</button>
+                <button type="button" class="btn-outline" id="test-alert-sound-btn">🔔 تست صدای هشدار</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📌 اعلانات ثبت شده</h3>
+            <div id="notices-list"></div>
+        </div>
+    </div>
+
+    <div class="card" id="backup-card">
+        <h3>☁️ همگام‌سازی ۴ گوشی و بک‌آپ</h3>
+        <div class="sync-bar">
+            <span id="cloud-sync-status">وضعیت: حافظه محلی گوشی</span>
+            <button type="button" class="btn-outline" id="manual-cloud-sync-btn">🔄 همگام‌سازی</button>
+        </div>
+        <div class="form-group">
+            <input type="url" dir="ltr" id="cloud-db-url-input" placeholder="آدرس دیتابیس (مثلا: https://...firebaseio.com)">
+        </div>
+        <div class="form-group row-equal">
+            <button type="button" class="btn-outline" id="save-cloud-url-btn">💾 ذخیره و اتصال آنلاین</button>
+            <button type="button" class="btn-outline" id="clear-cloud-url-btn">✖ قطع اتصال ابری</button>
+        </div>
+        <p class="backup-note">
+            آدرس Firebase Realtime Database را در کادر بالا وارد و ذخیره کنید تا روی گوشی‌ها مشترک شود، یا از بک‌آپ دستی (کپی کد یا فایل JSON) استفاده کنید.
+        </p>
+        <div class="form-group row-equal">
+            <button type="button" class="btn-outline" id="copy-backup-btn">📋 کپی کد بک‌آپ</button>
+            <button type="button" class="btn-outline" id="download-backup-btn">⬇️ دانلود فایل بک‌آپ</button>
+        </div>
+        <div class="form-group">
+            <textarea id="backup-io-text" rows="3" placeholder="کد بک‌آپ اینجاست یا متن/فایل بک‌آپ گوشی دیگر را اینجا بچسبانید..."></textarea>
+        </div>
+        <div class="form-group row-equal">
+            <label class="btn-outline" style="text-align: center; cursor: pointer;">
+                📂 انتخاب فایل بک‌آپ
+                <input type="file" id="backup-file-input" accept=".json,.txt,application/json,text/plain" style="display: none;">
+            </label>
+            <button type="button" class="btn btn-warning" id="restore-backup-btn">♻️ بازیابی بک‌آپ</button>
+        </div>
+        <p id="backup-status" style="font-size: 0.78rem; color: var(--success); min-height: 18px;"></p>
+    </div>
+
+    <footer class="credit-footer">
+        طراحی و کدنویسی: Behnam Rajabpour
+    </footer>
+
+</div>
+
+<div class="date-modal-backdrop" id="date-modal-backdrop">
+    <div class="date-modal" role="dialog" aria-modal="true" aria-labelledby="date-modal-title">
+        <div class="date-modal-header">
+            <span class="date-modal-title" id="date-modal-title">📅 انتخاب تاریخ شمسی</span>
+            <button type="button" class="close-modal-btn" id="close-date-modal-btn">✕</button>
+        </div>
+        <div class="date-controls">
+            <select id="picker-year"></select>
+            <select id="picker-month"></select>
+        </div>
+        <div class="days-grid" id="picker-days-grid"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-outline" id="picker-today-btn" style="padding: 10px;">امروز</button>
+            <button type="button" class="btn" id="picker-confirm-btn" style="padding: 10px;">تایید تاریخ</button>
+        </div>
+    </div>
+</div>
+
+<nav>
+    <button type="button" class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>داشبورد</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="units">
+        <span class="nav-icon">🏢</span>
+        <span>واحدها</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="expenses">
+        <span class="nav-icon">💳</span>
+        <span>هزینه‌ها</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="notices">
+        <span class="nav-icon">📢</span>
+        <span>اعلانات</span>
+    </button>
+</nav>
+
+<script>
+    const FIREBASE_CONFIG = {
+        apiKey: '',
+        databaseURL: '',
+        projectId: '',
+        roomPath: 'samyar_building/shared_state.json'
+    };
+
+    const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    const persianMonths = [
+        'فروردین', 'اردیبهشت', 'خرداد',
+        'تیر', 'مرداد', 'شهریور',
+        'مهر', 'آبان', 'آذر',
+        'دی', 'بهمن', 'اسفند'
+    ];
+
+    function toPersianDigits(str) {
+        return String(str).replace(/\d/g, d => persianDigits[Number(d)]);
+    }
+
+    function toEnglishDigits(str) {
+        const arabicIndic = '٠١٢٣٤٥٦٧٨٩';
+        return String(str)
+            .replace(/[۰-۹]/g, d => String(persianDigits.indexOf(d)))
+            .replace(/[٠-٩]/g, d => String(arabicIndic.indexOf(d)));
+    }
+
+    function extractDigitsOnly(str) {
+        return toEnglishDigits(str).replace(/\D/g, '');
+    }
+
+    function formatGroupedDigits(rawDigits) {
+        const clean = extractDigitsOnly(rawDigits).replace(/^0+(?=\d)/, '');
+        if (!clean) return '';
+        const grouped = clean.replace(/\B(?=(\d{3})+(?!\d))/g, '/');
+        return toPersianDigits(grouped);
+    }
+
+    function parseAmountFromInput(inputEl) {
+        const clean = extractDigitsOnly(inputEl.value);
+        return clean ? Number(clean) : 0;
+    }
+
+    function bindAmountInputs() {
+        document.querySelectorAll('input.amount-input').forEach(input => {
+            input.addEventListener('input', () => {
+                input.value = formatGroupedDigits(input.value);
+            });
+        });
+    }
+
+    function getPersianParts(dateObj = new Date()) {
+        try {
+            const parts = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            }).formatToParts(dateObj);
+            const year = Number(parts.find(p => p.type === 'year')?.value) || 1405;
+            const month = Number(parts.find(p => p.type === 'month')?.value) || 1;
+            const day = Number(parts.find(p => p.type === 'day')?.value) || 1;
+            return { year, month, day };
+        } catch (err) {
+            return { year: 1405, month: 1, day: 1 };
+        }
+    }
+
+    function formatPersianParts({ year, month, day }) {
+        const m = String(month).padStart(2, '0');
+        const d = String(day).padStart(2, '0');
+        return toPersianDigits(`${year}/${m}/${d}`);
+    }
+
+    function isJalaliLeap(year) {
+        const mod = year % 33;
+        return [1, 5, 9, 13, 17, 22, 26, 30].includes(mod);
+    }
+
+    function getDaysInJalaliMonth(year, month) {
+        if (month >= 1 && month <= 6) return 31;
+        if (month >= 7 && month <= 11) return 30;
+        return isJalaliLeap(year) ? 30 : 29;
+    }
+
+    function getPersianDate(dateObj = new Date()) {
+        return formatPersianParts(getPersianParts(dateObj));
+    }
+
+    function formatRial(num) {
+        const parsed = Math.trunc(Number(num) || 0);
+        const sign = parsed < 0 ? '-' : '';
+        const absStr = Math.abs(parsed).toString();
+        const groupedWithSlash = absStr.replace(/\B(?=(\d{3})+(?!\d))/g, '/');
+        return sign + toPersianDigits(groupedWithSlash) + ' ریال';
+    }
+
+    function playNoticeAlertSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            if (ctx.state === 'suspended') {
+                ctx.resume();
+            }
+            const notes = [880, 1174.66, 1567.98];
+            notes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                const startTime = ctx.currentTime + idx * 0.16;
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.24, startTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.32);
+            });
+        } catch (err) {
+            // نادیده گرفتن خطای صوتی در مرورگرهای محدودشده
+        }
+    }
+
+    const defaultUnits = [
+        { id: 1, name: 'واحد ۱ - آقای محمدی', charge: 3500000, received: 3500000 },
+        { id: 2, name: 'واحد ۲ - خانم کریمی', charge: 3500000, received: 0 }
+    ];
+    const defaultExpenses = [
+        { id: 1, title: 'نظافت هفتگی مشاعات', amount: 2000000, date: getPersianDate() }
+    ];
+    const defaultNotices = [
+        { id: 1, text: 'ساکنین محترم ساختمان سامیار، لطفا شارژ ماهانه را تا پنجم هر ماه تسویه فرمایید.', date: getPersianDate() }
+    ];
+
+    let memoryStore = {
+        units: defaultUnits.slice(),
+        expenses: defaultExpenses.slice(),
+        notices: defaultNotices.slice(),
+        selectedExpenseDate: getPersianParts(),
+        updatedAt: Date.now()
+    };
+
+    let tempPickerDate = { ...memoryStore.selectedExpenseDate };
+
+    function getActiveDatabaseUrl() {
+        try {
+            const savedUrl = (localStorage.getItem('samyar_cloud_db_url') || '').trim();
+            if (savedUrl) return savedUrl;
+        } catch (err) {
+            // ادامه با تنظیم پیش‌فرض
+        }
+        return (FIREBASE_CONFIG.databaseURL || '').trim();
+    }
+
+    function syncCloudUrlInput() {
+        const input = document.getElementById('cloud-db-url-input');
+        if (input && document.activeElement !== input) {
+            input.value = getActiveDatabaseUrl();
+        }
+    }
+
+    function saveCloudDatabaseUrl() {
+        const input = document.getElementById('cloud-db-url-input');
+        const url = (input.value || '').trim().replace(/\/+$/, '');
+        if (!url || !url.startsWith('https://')) {
+            setBackupMessage('آدرس دیتابیس باید با https:// شروع شود.', true);
+            return;
+        }
+        try {
+            localStorage.setItem('samyar_cloud_db_url', url);
+        } catch (err) {
+            // ادامه کار در حافظه جاری
+        }
+        setBackupMessage('آدرس دیتابیس ذخیره شد. در حال همگام‌سازی...');
+        pullFromCloud(true);
+    }
+
+    function clearCloudDatabaseUrl() {
+        try {
+            localStorage.removeItem('samyar_cloud_db_url');
+        } catch (err) {
+            // ادامه کار در حافظه جاری
+        }
+        const input = document.getElementById('cloud-db-url-input');
+        if (input) input.value = '';
+        setCloudStatusText('وضعیت: حافظه محلی گوشی');
+        setBackupMessage('اتصال ابری قطع شد و برنامه به حالت محلی برگشت.');
+    }
+
+    function isCloudConfigured() {
+        const url = getActiveDatabaseUrl();
+        return Boolean(url && url.startsWith('https://'));
+    }
+
+    function getCloudEndpointUrl() {
+        const base = getActiveDatabaseUrl().replace(/\/+$/, '');
+        const path = (FIREBASE_CONFIG.roomPath || 'samyar_building/shared_state.json').replace(/^\/+/, '');
+        const authQuery = FIREBASE_CONFIG.apiKey ? `?auth=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}` : '';
+        return `${base}/${path}${authQuery}`;
+    }
+
+    function setCloudStatusText(text) {
+        const el = document.getElementById('cloud-sync-status');
+        if (el) el.textContent = text;
+    }
+
+    function applyRemoteData(parsed) {
+        if (!parsed || !Array.isArray(parsed.units) || !Array.isArray(parsed.expenses) || !Array.isArray(parsed.notices)) {
+            return false;
+        }
+        memoryStore.units = parsed.units.map(normalizeUnit);
+        memoryStore.expenses = parsed.expenses.map(item => ({
+            id: item.id || Date.now() + Math.random(),
+            title: String(item.title || ''),
+            amount: Number(item.amount) || 0,
+            date: String(item.date || getPersianDate())
+        }));
+        memoryStore.notices = parsed.notices.map(item => ({
+            id: item.id || Date.now() + Math.random(),
+            text: String(item.text || ''),
+            date: String(item.date || getPersianDate())
+        }));
+        memoryStore.updatedAt = Number(parsed.updatedAt) || Date.now();
+        saveLocalOnly();
+        renderAll();
+        return true;
+    }
+
+    async function pushToCloud() {
+        if (!isCloudConfigured()) return;
+        try {
+            setCloudStatusText('وضعیت: در حال ارسال به سرور...');
+            const payload = {
+                ...buildBackupPayload(),
+                updatedAt: memoryStore.updatedAt
+            };
+            const res = await fetch(getCloudEndpointUrl(), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+                setCloudStatusText('وضعیت: همگام با سرور آنلاین');
+            } else {
+                setCloudStatusText('وضعیت: خطا در ارسال ابری');
+            }
+        } catch (err) {
+            setCloudStatusText('وضعیت: آفلاین (ذخیره محلی)');
+        }
+    }
+
+    async function pullFromCloud(notifyUser = false) {
+        if (!isCloudConfigured()) {
+            setCloudStatusText('وضعیت: حافظه محلی گوشی');
+            if (notifyUser) {
+                setBackupMessage('آدرس دیتابیس وارد نشده است؛ از بک‌آپ دستی استفاده کنید یا آدرس Firebase را وارد کنید.');
+            }
+            return;
+        }
+        try {
+            setCloudStatusText('وضعیت: در حال دریافت...');
+            const res = await fetch(getCloudEndpointUrl(), { cache: 'no-store' });
+            if (!res.ok) {
+                setCloudStatusText('وضعیت: خطا در دریافت ابری');
+                return;
+            }
+            const data = await res.json();
+            if (data && Number(data.updatedAt || 0) > memoryStore.updatedAt) {
+                applyRemoteData(data);
+                setCloudStatusText('وضعیت: همگام با سرور آنلاین');
+                if (notifyUser) setBackupMessage('اطلاعات جدید از سرور دریافت و به‌روز شد.');
+            } else if (!data) {
+                await pushToCloud();
+                if (notifyUser) setBackupMessage('اتصال برقرار شد و اطلاعات اولیه روی سرور ذخیره شد.');
+            } else {
+                setCloudStatusText('وضعیت: همگام با سرور آنلاین');
+                if (notifyUser) setBackupMessage('اطلاعات شما با سرور همگام است.');
+            }
+        } catch (err) {
+            setCloudStatusText('وضعیت: آفلاین (ذخیره محلی)');
+        }
+    }
+
+    function normalizeUnit(u) {
+        const charge = Number(u.charge) || 0;
+        const received = typeof u.received === 'number'
+            ? u.received
+            : (u.paid ? charge : 0);
+        return { id: u.id, name: String(u.name || ''), charge, received };
+    }
+
+    function saveLocalOnly() {
+        try {
+            localStorage.setItem('samyar_units_rial', JSON.stringify(memoryStore.units));
+            localStorage.setItem('samyar_expenses_rial', JSON.stringify(memoryStore.expenses));
+            localStorage.setItem('samyar_notices_rial', JSON.stringify(memoryStore.notices));
+            localStorage.setItem('samyar_updated_at', String(memoryStore.updatedAt));
+        } catch (err) {
+            // ادامه کار حتی اگر localStorage محدود شده باشد
+        }
+    }
+
+    function loadStore() {
+        try {
+            const u = localStorage.getItem('samyar_units_rial');
+            const e = localStorage.getItem('samyar_expenses_rial');
+            const n = localStorage.getItem('samyar_notices_rial');
+            const ts = localStorage.getItem('samyar_updated_at');
+            memoryStore.units = u ? JSON.parse(u).map(normalizeUnit) : defaultUnits.slice();
+            memoryStore.expenses = e ? JSON.parse(e) : defaultExpenses.slice();
+            memoryStore.notices = n ? JSON.parse(n) : defaultNotices.slice();
+            memoryStore.updatedAt = ts ? Number(ts) : Date.now();
+        } catch (err) {
+            // استفاده از حافظه موقت در صورت محدودیت دسترسی مرورگر
+        }
+    }
+
+    function saveData() {
+        memoryStore.updatedAt = Date.now();
+        saveLocalOnly();
+        renderAll();
+        pushToCloud();
+    }
+
+    function buildBackupPayload() {
+        return {
+            app: 'SamyarBuildingManager',
+            developer: 'Behnam Rajabpour',
+            exportedAt: getPersianDate(),
+            updatedAt: memoryStore.updatedAt,
+            units: memoryStore.units,
+            expenses: memoryStore.expenses,
+            notices: memoryStore.notices
+        };
+    }
+
+    function syncBackupTextarea() {
+        const ta = document.getElementById('backup-io-text');
+        if (ta) {
+            ta.value = JSON.stringify(buildBackupPayload(), null, 2);
+        }
+    }
+
+    function setBackupMessage(msg, isError = false) {
+        const el = document.getElementById('backup-status');
+        if (!el) return;
+        el.style.color = isError ? 'var(--danger)' : 'var(--success)';
+        el.textContent = msg;
+    }
+
+    function copyBackupCode() {
+        syncBackupTextarea();
+        const text = document.getElementById('backup-io-text').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(() => setBackupMessage('کد بک‌آپ کپی شد. می‌توانید در گوشی دیگر بازیابی کنید.'))
+                .catch(() => {
+                    document.getElementById('backup-io-text').select();
+                    document.execCommand('copy');
+                    setBackupMessage('کد بک‌آپ کپی شد.');
+                });
+        } else {
+            document.getElementById('backup-io-text').select();
+            document.execCommand('copy');
+            setBackupMessage('کد بک‌آپ کپی شد.');
+        }
+    }
+
+    function downloadBackupFile() {
+        syncBackupTextarea();
+        const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'samyar-building-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setBackupMessage('فایل بک‌آپ samyar-building-backup.json دانلود شد.');
+    }
+
+    function restoreBackupFromString(rawText) {
+        const parsed = JSON.parse(rawText);
+        if (!parsed || !Array.isArray(parsed.units) || !Array.isArray(parsed.expenses) || !Array.isArray(parsed.notices)) {
+            throw new Error('ساختار بک‌آپ معتبر نیست.');
+        }
+        memoryStore.units = parsed.units.map(normalizeUnit);
+        memoryStore.expenses = parsed.expenses.map(item => ({
+            id: item.id || Date.now() + Math.random(),
+            title: String(item.title || ''),
+            amount: Number(item.amount) || 0,
+            date: String(item.date || getPersianDate())
+        }));
+        memoryStore.notices = parsed.notices.map(item => ({
+            id: item.id || Date.now() + Math.random(),
+            text: String(item.text || ''),
+            date: String(item.date || getPersianDate())
+        }));
+        memoryStore.updatedAt = Date.now();
+        saveLocalOnly();
+        renderAll();
+        pushToCloud();
+        setBackupMessage('بک‌آپ با موفقیت بازیابی و ذخیره شد.');
+    }
+
+    function handleRestoreClick() {
+        const raw = document.getElementById('backup-io-text').value.trim();
+        if (!raw) {
+            setBackupMessage('ابتدا کد یا متن بک‌آپ را در کادر قرار دهید.', true);
+            return;
+        }
+        try {
+            restoreBackupFromString(raw);
+        } catch (err) {
+            setBackupMessage('کد بک‌آپ نامعتبر است. لطفاً متن یا فایل صحیح را وارد کنید.', true);
+        }
+    }
+
+    function handleBackupFileChange(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const content = String(reader.result || '');
+            document.getElementById('backup-io-text').value = content;
+            try {
+                restoreBackupFromString(content);
+            } catch (err) {
+                setBackupMessage('فایل انتخاب‌شده بک‌آپ معتبر نیست.', true);
+            }
+        };
+        reader.readAsText(file, 'utf-8');
+        event.target.value = '';
+    }
+
+    function initDatePickerControls() {
+        const yearSelect = document.getElementById('picker-year');
+        const monthSelect = document.getElementById('picker-month');
+        const currentYear = getPersianParts().year;
+
+        yearSelect.innerHTML = '';
+        for (let y = currentYear - 5; y <= currentYear + 2; y++) {
+            const opt = document.createElement('option');
+            opt.value = String(y);
+            opt.textContent = toPersianDigits(y);
+            yearSelect.appendChild(opt);
+        }
+
+        monthSelect.innerHTML = '';
+        persianMonths.forEach((name, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx + 1);
+            opt.textContent = `${toPersianDigits(idx + 1)} - ${name}`;
+            monthSelect.appendChild(opt);
+        });
+
+        yearSelect.addEventListener('change', () => {
+            tempPickerDate.year = Number(yearSelect.value);
+            const maxDay = getDaysInJalaliMonth(tempPickerDate.year, tempPickerDate.month);
+            if (tempPickerDate.day > maxDay) tempPickerDate.day = maxDay;
+            renderPickerDays();
+        });
+
+        monthSelect.addEventListener('change', () => {
+            tempPickerDate.month = Number(monthSelect.value);
+            const maxDay = getDaysInJalaliMonth(tempPickerDate.year, tempPickerDate.month);
+            if (tempPickerDate.day > maxDay) tempPickerDate.day = maxDay;
+            renderPickerDays();
+        });
+    }
+
+    function renderPickerDays() {
+        const yearSelect = document.getElementById('picker-year');
+        const monthSelect = document.getElementById('picker-month');
+        const daysGrid = document.getElementById('picker-days-grid');
+
+        yearSelect.value = String(tempPickerDate.year);
+        monthSelect.value = String(tempPickerDate.month);
+
+        const maxDay = getDaysInJalaliMonth(tempPickerDate.year, tempPickerDate.month);
+        daysGrid.innerHTML = '';
+
+        for (let d = 1; d <= maxDay; d++) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'day-btn' + (d === tempPickerDate.day ? ' selected' : '');
+            btn.textContent = toPersianDigits(d);
+            btn.addEventListener('click', () => {
+                tempPickerDate.day = d;
+                renderPickerDays();
+            });
+            daysGrid.appendChild(btn);
+        }
+    }
+
+    function openDateModal(goToExpensesTab = false) {
+        if (goToExpensesTab) switchTab('expenses');
+        tempPickerDate = { ...memoryStore.selectedExpenseDate };
+        renderPickerDays();
+        document.getElementById('date-modal-backdrop').classList.add('open');
+    }
+
+    function closeDateModal() {
+        document.getElementById('date-modal-backdrop').classList.remove('open');
+    }
+
+    function confirmPickerDate() {
+        memoryStore.selectedExpenseDate = { ...tempPickerDate };
+        closeDateModal();
+        renderAll();
+    }
+
+    function setPickerToToday() {
+        tempPickerDate = getPersianParts();
+        renderPickerDays();
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+
+        const targetTab = document.getElementById(tabId);
+        const targetNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+        if (targetTab) targetTab.classList.add('active');
+        if (targetNav) targetNav.classList.add('active');
+    }
+
+    function addUnit() {
+        const nameInput = document.getElementById('unit-name');
+        const chargeInput = document.getElementById('unit-charge');
+        const name = nameInput.value.trim();
+        const charge = parseAmountFromInput(chargeInput);
+
+        if (!name || !charge) {
+            alert('لطفا نام واحد و مبلغ شارژ را به ریال وارد کنید.');
+            return;
+        }
+
+        memoryStore.units.push({ id: Date.now(), name, charge, received: 0 });
+        nameInput.value = '';
+        chargeInput.value = '';
+        saveData();
+    }
+
+    function addReceivePayment() {
+        const selectEl = document.getElementById('receive-unit-select');
+        const amountInput = document.getElementById('receive-amount');
+        const unitId = Number(selectEl.value);
+        const amount = parseAmountFromInput(amountInput);
+
+        if (!unitId || !amount || amount <= 0) {
+            alert('واحد و مبلغ دریافتی معتبر را به ریال وارد کنید.');
+            return;
+        }
+
+        const unit = memoryStore.units.find(u => u.id === unitId);
+        if (unit) {
+            unit.received = (Number(unit.received) || 0) + amount;
+            amountInput.value = '';
+            saveData();
+        }
+    }
+
+    function settleFullUnit(id) {
+        const unit = memoryStore.units.find(u => u.id === id);
+        if (unit && unit.received < unit.charge) {
+            unit.received = unit.charge;
+            saveData();
+        }
+    }
+
+    function deleteUnit(id) {
+        memoryStore.units = memoryStore.units.filter(u => u.id !== id);
+        saveData();
+    }
+
+    function addExpense() {
+        const titleInput = document.getElementById('expense-title');
+        const amountInput = document.getElementById('expense-amount');
+        const title = titleInput.value.trim();
+        const amount = parseAmountFromInput(amountInput);
+
+        if (!title || !amount) {
+            alert('لطفا عنوان و مبلغ هزینه را به ریال وارد کنید.');
+            return;
+        }
+
+        const chosenDate = formatPersianParts(memoryStore.selectedExpenseDate);
+        memoryStore.expenses.unshift({ id: Date.now(), title, amount, date: chosenDate });
+        titleInput.value = '';
+        amountInput.value = '';
+        saveData();
+    }
+
+    function deleteExpense(id) {
+        memoryStore.expenses = memoryStore.expenses.filter(e => e.id !== id);
+        saveData();
+    }
+
+    function addNotice() {
+        const textInput = document.getElementById('notice-text');
+        const text = textInput.value.trim();
+
+        if (!text) {
+            alert('متن اطلاعیه را بنویسید.');
+            return;
+        }
+
+        memoryStore.notices.unshift({ id: Date.now(), text, date: getPersianDate() });
+        textInput.value = '';
+        playNoticeAlertSound();
+        saveData();
+    }
+
+    function deleteNotice(id) {
+        memoryStore.notices = memoryStore.notices.filter(n => n.id !== id);
+        saveData();
+    }
+
+    function renderAll() {
+        document.getElementById('today-jalali').textContent = '📅 تاریخ امروز: ' + getPersianDate();
+        document.getElementById('selected-expense-date-label').textContent = formatPersianParts(memoryStore.selectedExpenseDate);
+
+        const units = memoryStore.units;
+        const expenses = memoryStore.expenses;
+        const notices = memoryStore.notices;
+
+        const totalIncome = units.reduce((sum, u) => sum + (Number(u.received) || 0), 0);
+        const totalExpense = expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        const balance = totalIncome - totalExpense;
+
+        document.getElementById('balance-amount').textContent = formatRial(balance);
+        document.getElementById('total-income').textContent = formatRial(totalIncome);
+        document.getElementById('total-expense').textContent = formatRial(totalExpense);
+
+        const debtors = units
+            .map(u => {
+                const charge = Number(u.charge) || 0;
+                const received = Number(u.received) || 0;
+                const remaining = Math.max(0, charge - received);
+                return { ...u, charge, received, remaining };
+            })
+            .filter(u => u.remaining > 0);
+
+        const settledCount = units.length - debtors.length;
+        document.getElementById('total-units').textContent = toPersianDigits(units.length);
+        document.getElementById('paid-units').textContent = toPersianDigits(settledCount);
+        document.getElementById('unpaid-units').textContent = toPersianDigits(debtors.length);
+
+        const debtorsList = document.getElementById('dashboard-debtors-list');
+        if (!debtors.length) {
+            debtorsList.innerHTML = '<p style="color:var(--success); font-size:0.86rem;">همه واحدها تسویه حساب کرده‌اند و واحد بدهکاری وجود ندارد.</p>';
+        } else {
+            debtorsList.innerHTML = '';
+            debtors.forEach(d => {
+                const row = document.createElement('div');
+                row.className = 'unit-item';
+
+                const info = document.createElement('div');
+                const title = document.createElement('div');
+                title.style.cssText = 'font-weight: 600; font-size: 0.92rem;';
+                title.textContent = d.name;
+                const sub = document.createElement('div');
+                sub.className = 'unit-meta';
+                sub.textContent = `شارژ: ${formatRial(d.charge)} | پرداختی: ${formatRial(d.received)}`;
+                info.appendChild(title);
+                info.appendChild(sub);
+
+                const debtTag = document.createElement('span');
+                debtTag.className = 'debt-amount';
+                debtTag.textContent = `بدهکار: ${formatRial(d.remaining)}`;
+
+                row.appendChild(info);
+                row.appendChild(debtTag);
+                debtorsList.appendChild(row);
+            });
+        }
+
+        document.getElementById('latest-notice').textContent = notices.length > 0 ? notices[0].text : 'اطلاعیه‌ای ثبت نشده است.';
+
+        const selectEl = document.getElementById('receive-unit-select');
+        const prevSelected = selectEl.value;
+        selectEl.innerHTML = '';
+        if (!units.length) {
+            const opt = document.createElement('option');
+            opt.value = '';
+            opt.textContent = 'ابتدا واحدی ثبت کنید';
+            selectEl.appendChild(opt);
+        } else {
+            units.forEach(u => {
+                const opt = document.createElement('option');
+                opt.value = String(u.id);
+                opt.textContent = u.name;
+                selectEl.appendChild(opt);
+            });
+            if (prevSelected && units.some(u => String(u.id) === prevSelected)) {
+                selectEl.value = prevSelected;
+            }
+        }
+
+        const unitsList = document.getElementById('units-list');
+        if (!units.length) {
+            unitsList.innerHTML = '<p style="color:gray; font-size:0.85rem;">واحدی ثبت نشده است.</p>';
+        } else {
+            unitsList.innerHTML = '';
+            units.forEach(u => {
+                const charge = Number(u.charge) || 0;
+                const received = Number(u.received) || 0;
+                const remaining = Math.max(0, charge - received);
+
+                const row = document.createElement('div');
+                row.className = 'unit-item';
+
+                const info = document.createElement('div');
+                const title = document.createElement('div');
+                title.style.cssText = 'font-weight: 600; font-size: 0.95rem;';
+                title.textContent = u.name;
+
+                const meta = document.createElement('div');
+                meta.className = 'unit-meta';
+                meta.textContent = `شارژ: ${formatRial(charge)} | دریافتی: ${formatRial(received)} | مانده: ${formatRial(remaining)}`;
+
+                info.appendChild(title);
+                info.appendChild(meta);
+
+                const actions = document.createElement('div');
+                actions.style.cssText = 'display: flex; flex-direction: column; align-items: flex-end; gap: 6px;';
+
+                const topActions = document.createElement('div');
+                topActions.style.cssText = 'display: flex; align-items: center;';
+
+                const badge = document.createElement('span');
+                if (received >= charge && charge > 0) {
+                    badge.className = 'badge badge-paid';
+                    badge.textContent = '✔ تسویه شد';
+                } else if (received > 0) {
+                    badge.className = 'badge badge-partial';
+                    badge.textContent = '◐ نیمه‌پرداخت';
+                } else {
+                    badge.className = 'badge badge-unpaid';
+                    badge.textContent = '✖ بدهکار';
+                }
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '🗑';
+                delBtn.addEventListener('click', () => deleteUnit(u.id));
+
+                topActions.appendChild(badge);
+                topActions.appendChild(delBtn);
+                actions.appendChild(topActions);
+
+                if (remaining > 0) {
+                    const settleBtn = document.createElement('button');
+                    settleBtn.type = 'button';
+                    settleBtn.className = 'btn-outline';
+                    settleBtn.textContent = 'تسویه کامل';
+                    settleBtn.addEventListener('click', () => settleFullUnit(u.id));
+                    actions.appendChild(settleBtn);
+                }
+
+                row.appendChild(info);
+                row.appendChild(actions);
+                unitsList.appendChild(row);
+            });
+        }
+
+        const expensesList = document.getElementById('expenses-list');
+        if (!expenses.length) {
+            expensesList.innerHTML = '<p style="color:gray; font-size:0.85rem;">هزینه‌ای ثبت نشده است.</p>';
+        } else {
+            expensesList.innerHTML = '';
+            expenses.forEach(e => {
+                const row = document.createElement('div');
+                row.className = 'expense-item';
+
+                const info = document.createElement('div');
+                const title = document.createElement('div');
+                title.style.cssText = 'font-weight: 600; font-size: 0.9rem;';
+                title.textContent = e.title;
+                const date = document.createElement('div');
+                date.style.cssText = 'font-size: 0.75rem; color: var(--text-light);';
+                date.textContent = 'تاریخ: ' + toPersianDigits(e.date);
+                info.appendChild(title);
+                info.appendChild(date);
+
+                const actions = document.createElement('div');
+                actions.style.cssText = 'display: flex; align-items: center;';
+
+                const amt = document.createElement('span');
+                amt.style.cssText = 'color: var(--danger); font-weight: 600; font-size: 0.88rem;';
+                amt.textContent = formatRial(e.amount);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '🗑';
+                delBtn.addEventListener('click', () => deleteExpense(e.id));
+
+                actions.appendChild(amt);
+                actions.appendChild(delBtn);
+                row.appendChild(info);
+                row.appendChild(actions);
+                expensesList.appendChild(row);
+            });
+        }
+
+        const noticesList = document.getElementById('notices-list');
+        if (!notices.length) {
+            noticesList.innerHTML = '<p style="color:gray; font-size:0.85rem;">اطلاعیه‌ای موجود نیست.</p>';
+        } else {
+            noticesList.innerHTML = '';
+            notices.forEach(n => {
+                const row = document.createElement('div');
+                row.className = 'expense-item';
+                row.style.alignItems = 'flex-start';
+
+                const info = document.createElement('div');
+                const p = document.createElement('p');
+                p.style.cssText = 'font-size: 0.9rem; line-height: 1.5;';
+                p.textContent = n.text;
+                const date = document.createElement('span');
+                date.style.cssText = 'font-size: 0.75rem; color: var(--text-light);';
+                date.textContent = 'تاریخ: ' + toPersianDigits(n.date);
+                info.appendChild(p);
+                info.appendChild(date);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'delete-btn';
+                delBtn.textContent = '🗑';
+                delBtn.addEventListener('click', () => deleteNotice(n.id));
+
+                row.appendChild(info);
+                row.appendChild(delBtn);
+                noticesList.appendChild(row);
+            });
+        }
+
+        syncCloudUrlInput();
+        syncBackupTextarea();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+    bindAmountInputs();
+    document.getElementById('add-unit-btn').addEventListener('click', addUnit);
+    document.getElementById('add-receive-btn').addEventListener('click', addReceivePayment);
+    document.getElementById('add-expense-btn').addEventListener('click', addExpense);
+    document.getElementById('add-notice-btn').addEventListener('click', addNotice);
+    document.getElementById('test-alert-sound-btn').addEventListener('click', playNoticeAlertSound);
+
+    document.getElementById('save-cloud-url-btn').addEventListener('click', saveCloudDatabaseUrl);
+    document.getElementById('clear-cloud-url-btn').addEventListener('click', clearCloudDatabaseUrl);
+    document.getElementById('manual-cloud-sync-btn').addEventListener('click', () => pullFromCloud(true));
+    document.getElementById('copy-backup-btn').addEventListener('click', copyBackupCode);
+    document.getElementById('download-backup-btn').addEventListener('click', downloadBackupFile);
+    document.getElementById('restore-backup-btn').addEventListener('click', handleRestoreClick);
+    document.getElementById('backup-file-input').addEventListener('change', handleBackupFileChange);
+
+    document.getElementById('today-jalali').addEventListener('click', () => openDateModal(true));
+    document.getElementById('open-expense-date-btn').addEventListener('click', () => openDateModal(false));
+    document.getElementById('close-date-modal-btn').addEventListener('click', closeDateModal);
+    document.getElementById('picker-today-btn').addEventListener('click', setPickerToToday);
+    document.getElementById('picker-confirm-btn').addEventListener('click', confirmPickerDate);
+    document.getElementById('date-modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'date-modal-backdrop') closeDateModal();
+    });
+
+    initDatePickerControls();
+    loadStore();
+    renderAll();
+    pullFromCloud(false);
+    setInterval(() => pullFromCloud(false), 15000);
+</script>
+
+</body>
+</html>
